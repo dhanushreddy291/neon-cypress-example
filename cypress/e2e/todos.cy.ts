@@ -162,4 +162,15 @@ describe("Todo App", () => {
     // Verify the empty state persists
     cy.contains("No todos yet. Add one above!").should("be.visible");
   });
+
+  it('should display a creation timestamp for a new todo', () => {
+    const todoText = 'Check the timestamp';
+    cy.get('input[name="task"]').type(todoText);
+    cy.contains('button', 'Add').click();
+    // Check that the todo text is visible
+    cy.contains(todoText).should('be.visible');
+    // Verify the creation date is displayed
+    const expectedDate = new Date().toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+    cy.contains(`Created: ${expectedDate}`).should('be.visible');
+  });
 });

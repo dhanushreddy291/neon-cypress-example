@@ -44,6 +44,7 @@ export function TodoList({ todos }: { todos: Todo[] }) {
                     <span className={todo.isComplete ? 'text-gray-400 line-through' : ''}>
                         {todo.task}
                     </span>
+                    <p className="text-gray-500 text-xs">Created: {todo.createdAt.toLocaleDateString()}</p>
                     <div className="flex gap-2">
                         <form
                             action={async () => {
